@@ -502,3 +502,21 @@ func TestIssue101(t *testing.T) {
 		t.FailNow()
 	}
 }
+
+func TestIssue103(t *testing.T) {
+	out, err := Set(``, ``, "hello")
+	if out != `{"":"hello"}` || err != nil {
+		t.FailNow()
+	}
+	out, err = Set(`{}`, `a..b`, 1)
+	if out != `{"a":{"":{"b":1}}}` || err != nil {
+		t.FailNow()
+	}
+	out, err = Set(`[1,2]`, ``, 9)
+	if out != `[1,2]` || err == nil {
+		t.FailNow()
+	}
+	if err.Error() != "cannot set array element for non-numeric key ''" {
+		t.FailNow()
+	}
+}

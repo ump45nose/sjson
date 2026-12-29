@@ -187,7 +187,7 @@ func appendBuild(buf []byte, array bool, paths []pathResult, raw string,
 
 // atoui does a rip conversion of string -> unigned int.
 func atoui(r pathResult) (n int, ok bool) {
-	if r.force {
+	if r.force || len(r.part) == 0 {
 		return 0, false
 	}
 	if len(r.part) > 8 {
