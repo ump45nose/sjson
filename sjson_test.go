@@ -485,3 +485,13 @@ func TestIssue102(t *testing.T) {
 	out, err = SetBytesOptions([]byte(`{"name":"0123456789"}`), "name", "a\nb", &opts)
 	assert(string(out) == `{"name":"a\nb"}` && err == nil)
 }
+
+func TestIssue103(t *testing.T) {
+	out, err := Set(``, ``, "hello")
+	assert(out == `{"":"hello"}` && err == nil)
+	out, err = Set(`{}`, `a..b`, 1)
+	assert(out == `{"a":{"":{"b":1}}}` && err == nil)
+	out, err = Set(`[1,2]`, ``, 9)
+	assert(out == `[1,2]` && err != nil)
+	assert(err.Error() == "cannot set array element for non-numeric key ''")
+}
